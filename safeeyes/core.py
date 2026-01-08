@@ -262,6 +262,11 @@ class SafeEyesCore:
             # This will only be called by methods which check this
             return
         self.context.state = State.PRE_BREAK
+        from safeeyes.utility import check_idle, check_fullscreen
+        if check_idle() or ((not self._break_queue.get_break() is BreakType.LONG_BREAK) and (check_fullscreen())):
+            logging.info("Skip the break because of full screen application")
+            self.__start_next_break()
+            return
         proceed = self.__fire_hook(self.on_pre_break, self._break_queue.get_break())
         if not proceed:
             # Plugins wanted to ignore this break

@@ -27,7 +27,7 @@
     <signal name="close-request" handler="on_window_delete" swapped="no"/>
     <child>
       <object class="GtkGrid" id="grid1">
-        <property name="row_homogeneous">1</property>
+        <property name="row_homogeneous">0</property>
         <property name="column_homogeneous">1</property>
         <child>
           <object class="GtkBox" id="box_center_parent">
@@ -36,7 +36,7 @@
             <child>
               <object class="GtkGrid" id="grid_central">
                 <property name="halign">center</property>
-                <property name="valign">center</property>
+                <property name="valign">start</property>
                 <property name="row_spacing">10</property>
                 <child>
                   <object class="GtkImage" id="img_break">
@@ -49,7 +49,7 @@
                 <child>
                   <object class="GtkGrid" id="grid_parent">
                     <property name="halign">center</property>
-                    <property name="valign">center</property>
+                    <property name="valign">start</property>
                     <property name="hexpand">1</property>
                     <property name="row_spacing">15</property>
                     <child>
@@ -70,6 +70,7 @@
                       <object class="GtkLabel" id="lbl_count">
                         <property name="halign">center</property>
                         <property name="label">00</property>
+                        <property name="margin-top">50</property> 
                         <style>
                           <class name="lbl_count"/>
                         </style>
@@ -82,7 +83,7 @@
                     <child>
                       <object class="GtkBox" id="box_buttons">
                         <property name="halign">center</property>
-                        <property name="spacing">50</property>
+                        <property name="spacing">20</property>
                         <property name="homogeneous">1</property>
                         <child>
                           <placeholder/>

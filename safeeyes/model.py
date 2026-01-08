@@ -331,8 +331,21 @@ class BreakQueue:
             breaks_order = break_configs
 
         queue: list[Break] = []
+        import os
+        vocab_player = os.getenv("VOCAB_PLAYER_PATH")
+        def get_vocab_words() -> str:
+            """Get vocabulary words as plain text"""
+            num_words = 10 if break_type == BreakType.LONG_BREAK else 5
+            import subprocess
+            result = subprocess.run(
+                ["python3", vocab_player, 
+                "--next", "--words", str(num_words)],
+                capture_output=True,
+                text=True
+            )
+            return result.stdout.strip()
         for break_config in breaks_order:
-            name = _(break_config["name"])
+            name = get_vocab_words() if vocab_player else break_config.get("name", "")
             duration = break_config.get("duration", break_duration)
             image = break_config.get("image")
             plugins = break_config.get("plugins", None)
